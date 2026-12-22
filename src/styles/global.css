@@ -105,7 +105,10 @@ header {
   margin-right: auto;
 }
 .brand svg {
-  color: var(--accent);
+  height: auto;
+}
+.brand svg g {
+  stroke: var(--ink);
 }
 nav {
   gap: clamp(20px, 3vw, 54px);
@@ -271,6 +274,22 @@ footer {
 }
 footer span {
   margin-right: auto;
+}
+footer a {
+  white-space: nowrap;
+}
+.github {
+  min-width: 44px;
+  justify-content: center;
+}
+@media (max-width: 440px) {
+  footer {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  footer span {
+    width: 100%;
+  }
 }
 .block,
 .page {

@@ -33,7 +33,8 @@ try {
       for (const link of await page
         .locator('a[href],link[rel="icon"],meta[property="og:image"]')
         .evaluateAll((els) => els.map((el) => el.href || el.content)))
-        links.add(new URL(link).pathname);
+        if ([base, "https://thinkingthings.io"].includes(new URL(link).origin))
+          links.add(new URL(link).pathname);
       for (const width of [
         320, 375, 390, 430, 768, 820, 1024, 1280, 1440, 1920, 2560,
       ]) {
