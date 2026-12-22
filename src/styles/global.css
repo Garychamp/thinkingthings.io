@@ -1,0 +1,478 @@
+:root {
+  --green: #31f500;
+  --white: #fbfef9;
+  --blue: #0c6291;
+  --black: #000004;
+  --purple: #be00ee;
+  --font: Arial, Helvetica, sans-serif;
+  --mono: "SFMono-Regular", Consolas, monospace;
+  color-scheme: light;
+  --bg: var(--white);
+  --ink: var(--black);
+  --accent: var(--blue);
+  --on: var(--white);
+  --muted: color-mix(in srgb, var(--ink) 70%, var(--bg));
+  --line: color-mix(in srgb, var(--ink) 17%, var(--bg));
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: var(--black);
+  --ink: var(--white);
+  --accent: var(--green);
+  --on: var(--black);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg: var(--black);
+    --ink: var(--white);
+    --accent: var(--green);
+    --on: var(--black);
+  }
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 1rem/1.6 var(--font);
+  transition:
+    background-color 0.24s,
+    color 0.24s;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+main {
+  flex: 1;
+}
+.wrap {
+  width: min(87%, 1460px);
+  margin: auto;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover,
+.prose a,
+.sectionhead a,
+nav [aria-current],
+h1 span,
+.rail a span {
+  color: var(--accent);
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+.skip {
+  position: absolute;
+  top: -100px;
+  z-index: 5;
+  background: var(--bg);
+  padding: 10px;
+}
+.skip:focus {
+  top: 0;
+}
+header,
+footer,
+.brand,
+nav,
+.actions,
+.actions a,
+.rail,
+.rail > *,
+.label,
+.sectionhead {
+  display: flex;
+  align-items: center;
+}
+header {
+  height: 94px;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  z-index: 2;
+}
+.brand {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  gap: 11px;
+  margin-right: auto;
+}
+.brand svg {
+  color: var(--accent);
+}
+nav {
+  gap: clamp(20px, 3vw, 54px);
+  font-size: 15px;
+  font-weight: 600;
+}
+nav a,
+.rail a,
+footer a,
+.sectionhead a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+button {
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-size: 18px;
+}
+button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+#theme {
+  margin-left: 3vw;
+  line-height: 0;
+}
+#menu,
+.sun,
+[aria-pressed="true"] .moon {
+  display: none;
+}
+[aria-pressed="true"] .sun {
+  display: block;
+}
+.hero {
+  min-height: calc(100svh - 94px);
+  display: grid;
+  grid-template-columns: 48% 52%;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+}
+.intro {
+  position: relative;
+  z-index: 1;
+  padding: 52px 0;
+}
+.label,
+.rail,
+.meta {
+  font: 500 clamp(11px, 0.88vw, 14px)/1.6 var(--mono);
+  letter-spacing: 0.085em;
+  text-transform: uppercase;
+}
+.label {
+  gap: 13px;
+  font-weight: 600;
+}
+.label i {
+  width: 30px;
+  height: 2px;
+  background: var(--accent);
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+}
+h1 {
+  font-size: clamp(48px, 7vw, 106px);
+}
+.hero h1 {
+  font-size: min(10.3vw, 173px);
+  letter-spacing: -0.074em;
+  line-height: 0.92;
+  margin: 0.22em 0 0.24em -0.05em;
+}
+.intro p,
+.lead {
+  max-width: 39ch;
+  color: var(--muted);
+  font-size: clamp(18px, 1.5vw, 25px);
+  line-height: 1.48;
+  letter-spacing: -0.02em;
+}
+.actions {
+  margin-top: 32px;
+  gap: 28px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.actions a {
+  gap: 14px;
+  min-height: 50px;
+}
+.actions span {
+  font-size: 22px;
+  font-weight: 400;
+}
+.primary,
+.primary:hover {
+  color: var(--on);
+  background: var(--accent);
+  padding: 0 23px;
+  border-radius: 7px;
+}
+.primary:hover {
+  box-shadow:
+    0 0 0 3px var(--bg),
+    0 0 0 5px var(--accent);
+}
+.art {
+  position: relative;
+  aspect-ratio: 1;
+  width: 110%;
+  margin-left: -4%;
+  background:
+    radial-gradient(ellipse at 63% 65%, #be00ee0c, transparent 55%),
+    radial-gradient(ellipse at 38% 30%, #31f5000a, transparent 55%);
+}
+.art > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.rail,
+.sectionhead {
+  justify-content: space-between;
+}
+.rail {
+  grid-column: 1/-1;
+  color: var(--muted);
+  padding: 10px 0 22px;
+}
+.rail > * {
+  gap: 15px;
+}
+.rail span {
+  font: 24px var(--font);
+}
+footer,
+.block {
+  border-top: 1px solid var(--line);
+}
+footer {
+  color: var(--muted);
+  padding: 24px 0;
+  gap: 25px;
+  font-size: 14px;
+}
+footer span {
+  margin-right: auto;
+}
+.block,
+.page {
+  padding-block: clamp(55px, 7vw, 120px);
+}
+.sectionhead {
+  margin-bottom: 36px;
+}
+h2 {
+  font-size: clamp(32px, 4vw, 64px);
+}
+.page h1 {
+  margin-bottom: 30px;
+}
+.lead {
+  max-width: 56ch;
+  margin-bottom: 50px;
+}
+@media (max-width: 900px) {
+  .wrap {
+    width: 90%;
+  }
+  .actions {
+    gap: 16px;
+    font-size: 14px;
+  }
+  .primary {
+    padding: 0 14px;
+  }
+  .actions a {
+    gap: 8px;
+  }
+  .brand {
+    font-size: 18px;
+  }
+  .intro p {
+    font-size: 17px;
+  }
+}
+@media (max-width: 760px), (max-width: 1024px) and (orientation: portrait) {
+  header {
+    height: 76px;
+  }
+  .hero {
+    grid-template-columns: 100%;
+    min-height: calc(100svh - 76px);
+  }
+  .intro {
+    padding: 44px 0 0;
+  }
+  .hero h1 {
+    font-size: min(20vw, 142px);
+    margin-block: 0.26em 0.32em;
+  }
+  .intro p {
+    max-width: 38ch;
+  }
+  .actions {
+    margin-top: 22px;
+  }
+  .art {
+    width: min(100%, 520px);
+    margin: 0 auto;
+  }
+  .rail {
+    font-size: 10px;
+    letter-spacing: 0;
+    padding: 0 0 14px;
+  }
+  .rail > * {
+    gap: 6px;
+  }
+}
+@media (max-width: 760px) {
+  #menu:not([hidden]) {
+    display: block;
+    border: none;
+  }
+  header:has(#menu[hidden]) {
+    flex-wrap: wrap;
+    height: auto;
+    padding-top: 12px;
+  }
+  nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  header:has(#menu:not([hidden])) nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    padding: 14px 0;
+  }
+  header:has(#menu:not([hidden])) nav.open {
+    display: flex;
+  }
+  .sectionhead {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-bottom: 16px;
+  }
+  footer {
+    gap: 12px;
+    font-size: 12px;
+  }
+  .brand {
+    gap: 6px;
+  }
+  .brand svg {
+    width: 31px;
+  }
+}
+@media (max-width: 370px) {
+  .rail > div {
+    font-size: 0;
+  }
+  .actions {
+    gap: 12px;
+    font-size: 13px;
+  }
+  .label {
+    letter-spacing: 0.03em;
+  }
+  .brand {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  .intro {
+    animation: enter 0.45s ease-out;
+  }
+  @keyframes enter {
+    from {
+      transform: translateY(12px);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body {
+    transition: none;
+  }
+}
+.prose {
+  max-width: 740px;
+  font-size: clamp(18px, 1.45vw, 22px);
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.prose a:not(section a) {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.prose nav {
+  position: static;
+  display: flex;
+  width: auto;
+  justify-content: flex-start;
+  gap: 14px;
+}
+.prose h1 {
+  font-size: clamp(42px, 5vw, 78px);
+  margin-top: 24px;
+}
+.prose h2 {
+  font-size: clamp(28px, 3vw, 44px);
+  margin: 1.4em 0 0.55em;
+}
+.prose p,
+.prose aside,
+.prose img {
+  margin: 1.2em 0;
+}
+.prose img {
+  max-width: 100%;
+  height: auto;
+}
+.prose aside {
+  border-left: 3px solid var(--accent);
+  padding-left: 22px;
+}
+pre {
+  padding: 18px;
+  overflow: auto;
+  font-size: 0.8em;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+:root[data-theme="dark"] .astro-code,
+:root[data-theme="dark"] .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .astro-code,
+  :root:not([data-theme]) .astro-code span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+  }
+}

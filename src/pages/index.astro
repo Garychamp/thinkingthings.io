@@ -1,11 +1,81 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Layout from "../layouts/Layout.astro";
+import Projects from "../components/Projects.astro";
+import Posts from "../components/Posts.astro";
+import { author, posts } from "../data";
 ---
 
-<Layout>
-	<Welcome />
+<Layout
+  title={author + " | Technology projects and writing"}
+  description="Explore Gary Hoare’s interactive web experiments, personal projects and technical notes on performance and design."
+>
+  <section class="hero wrap" aria-label="Introduction">
+    <div class="intro">
+      <div class="label">
+        <i></i> {author} · Personal portfolio
+      </div>
+      <h1 aria-label="thinkingthings.io">
+        thinking
+        <br />
+        things<span>.</span>io
+      </h1>
+      <p>
+        I’m {author}. I build for the web and write about the technology behind
+        it.
+      </p>
+      <div class="actions">
+        <a class="primary" href="/projects/">
+          View projects <span>↗</span>
+        </a>
+        <a href="/blog/">
+          Read blog <span>→</span>
+        </a>
+      </div>
+    </div>
+    <div class="art" id="network">
+      <svg class="fallback" viewBox="-200 -200 400 400" aria-hidden="true">
+        {Array.from({ length: 48 }, (_, i) => (
+          <ellipse
+            rx="176"
+            ry="76"
+            fill="none"
+            stroke={i < 24 ? "var(--accent)" : "#be00ee"}
+            opacity=".55"
+            transform={"rotate(" + i * 3.75 + ")"}
+          />
+        ))}
+      </svg>
+      <canvas aria-hidden="true"></canvas>
+    </div>
+    <div class="rail">
+      <a href="#work">
+        <span>↓</span> Scroll to explore
+      </a>
+      <div>
+        Fig. 01 &nbsp; / &nbsp; Particle knot{" "}
+        <button hidden id="pause" aria-label="Pause animation">
+          Ⅱ
+        </button>
+      </div>
+    </div>
+  </section>
+  <div class="wrap">
+    <section class="block" id="work">
+      <div class="sectionhead">
+        <h2>Selected projects</h2>
+        <a href="/projects/">All projects ↗</a>
+      </div>
+      <Projects limit={3} />
+    </section>
+    <section class="block">
+      <div class="sectionhead">
+        <h2>Latest writing</h2>
+        <a href="/blog/">All posts ↗</a>
+      </div>
+      <Posts entries={(await posts()).slice(0, 3)} />
+    </section>
+  </div>
+  <script>
+    import "../network";
+  </script>
 </Layout>

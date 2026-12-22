@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://thinkingthings.io/sitemap-index.xml

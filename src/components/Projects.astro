@@ -1,0 +1,72 @@
+---
+import { projects } from "../data";
+const { limit } = Astro.props;
+---
+
+<div class="grid">
+  {(await projects()).slice(0, limit).map(({ data: p }, i) => (
+    <a href={p.link}>
+      <svg viewBox="0 0 300 180" aria-hidden="true">
+        {Array.from({ length: 32 }, (_, j) => (
+          <g
+            transform={
+              "translate(150 90) rotate(" +
+              (i === 0 ? j * 5.625 : i === 1 ? j * 2 : 45) +
+              ")"
+            }
+            stroke={j < 16 ? "var(--accent)" : "#be00ee"}
+            fill="none"
+          >
+            {i === 2 ? (
+              <rect
+                x={-60 + j * 2}
+                y={-60 + j * 2}
+                width={120 - j * 3}
+                height={120 - j * 3}
+              />
+            ) : (
+              <ellipse rx={i === 0 ? 76 : 95 - j} ry={i === 0 ? 29 : 9 + j} />
+            )}
+          </g>
+        ))}
+      </svg>
+      <div class="meta">{p.tags.join(" / ")}</div>
+      <h3>{p.title} ↗</h3>
+      <p>{p.description}</p>
+    </a>
+  ))}
+</div>
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 36px 24px;
+  }
+  svg {
+    background: color-mix(in srgb, var(--ink) 5%, var(--bg));
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 16px;
+  }
+  h3 {
+    font-size: clamp(24px, 2.1vw, 36px);
+    margin: 10px 0;
+  }
+  p {
+    color: var(--muted);
+    max-width: 48ch;
+  }
+  .meta {
+    color: var(--accent);
+  }
+  @media (max-width: 1024px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 650px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

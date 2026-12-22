@@ -1,0 +1,98 @@
+---
+import { render } from "astro:content";
+import { Picture } from "astro:assets";
+import Layout from "../../layouts/Layout.astro";
+import Posts from "../../components/Posts.astro";
+import { posts, minutes, date, author } from "../../data";
+export async function getStaticPaths() {
+  return (await posts()).map((post) => ({
+    params: { id: post.id },
+    props: { post },
+  }));
+}
+const { post } = Astro.props;
+const {
+  title,
+  description,
+  date: published,
+  updated,
+  tags,
+  category,
+  cover,
+} = post.data;
+const { Content, headings } = await render(post);
+const toc = headings.filter((h) => h.depth === 2);
+const related = (await posts())
+  .filter((p) => p.id !== post.id)
+  .sort(
+    (a, b) =>
+      Number(b.data.tags.some((t) => tags.includes(t))) -
+      Number(a.data.tags.some((t) => tags.includes(t))),
+  )
+  .slice(0, 3);
+const image = "/share/" + post.id + ".png";
+const schema = {
+  "@type": "BlogPosting",
+  headline: title,
+  description,
+  image: new URL(image, Astro.site),
+  author: { "@id": new URL("/about/#author", Astro.site) },
+  datePublished: published,
+  dateModified: updated ?? published,
+  mainEntityOfPage: {
+    "@type": "WebPage",
+    url: Astro.url,
+    breadcrumb: {
+      "@type": "BreadcrumbList",
+      itemListElement: ["Home", "Blog", title].map((name, i) => ({
+        "@type": "ListItem",
+        name,
+        position: i + 1,
+        item: new URL(["/", "/blog/", Astro.url.pathname][i], Astro.site),
+      })),
+    },
+  },
+};
+---
+
+<Layout {title} {description} {published} {updated} {schema} {image}>
+  <article class="wrap page prose">
+    <nav aria-label="Breadcrumb">
+      <a href="/">Home</a> / <a href="/blog/">Blog</a> / {category}
+    </nav>
+    <h1>{title}</h1>
+    <div class="meta">
+      <a href="/about/">{author}</a> · {date(published)} · {minutes(post)} min
+      read {updated && " · Updated " + date(updated)}
+    </div>
+    {cover && (
+      <Picture
+        src={cover.src}
+        alt={cover.alt}
+        formats={["avif", "webp"]}
+        layout="constrained"
+        priority
+      />
+    )}
+    {toc.length >= 3 && (
+      <aside>
+        <strong>On this page</strong>
+        <ol>
+          {toc.map((h) => (
+            <li>
+              <a href={"#" + h.slug}>{h.text}</a>
+            </li>
+          ))}
+        </ol>
+      </aside>
+    )}
+    <Content />
+    <p class="meta">{tags.join(" / ")}</p>
+    {related.length > 0 && (
+      <section>
+        <h2>More writing</h2>
+        <Posts entries={related} />
+      </section>
+    )}
+  </article>
+</Layout>

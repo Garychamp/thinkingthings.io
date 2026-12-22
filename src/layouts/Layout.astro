@@ -1,23 +1,208 @@
+---
+import "../styles/global.css";
+import { author } from "../data";
+interface Props {
+  title: string;
+  description: string;
+  schema?: object;
+  image?: string;
+  published?: Date;
+  updated?: Date;
+  noindex?: boolean;
+}
+const {
+  title,
+  description,
+  schema,
+  image = "/share.png",
+  published,
+  updated,
+  noindex,
+} = Astro.props;
+const path = Astro.url.pathname;
+const url = new URL(path, Astro.site);
+const full = title + " — thinkingthings.io";
+const nav = [
+  ["/", "Home"],
+  ["/projects/", "Projects"],
+  ["/blog/", "Blog"],
+  ["/about/", "About"],
+];
+const person = {
+  "@type": "Person",
+  "@id": new URL("/about/#author", Astro.site),
+  name: author,
+  url: new URL("/about/", Astro.site),
+};
+const graph = [
+  person,
+  {
+    "@type": "WebSite",
+    url: Astro.site,
+    name: "thinkingthings.io",
+    author: person,
+  },
+  ...(schema ? [schema] : []),
+];
+---
+
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem("theme");
+        if (theme === "dark" || theme === "light")
+          document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={author} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.svg" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      href="/rss.xml"
+      title="thinkingthings.io"
+    />
+    <meta property="og:type" content={published ? "article" : "website"} />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta property="og:site_name" content="thinkingthings.io" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {published && (
+      <meta
+        property="article:published_time"
+        content={published.toISOString()}
+      />
+    )}
+    {updated && (
+      <meta property="article:modified_time" content={updated.toISOString()} />
+    )}
+    {!noindex && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": graph,
+        }).replace(/</g, "\\u003c")}
+      />
+    )}
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <header class="wrap">
+      <a href="/" class="brand">
+        <svg width="40" height="36" viewBox="0 0 44 36" aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M1 4h20l-3 7h-6L6 32H0l6-21H0zm23 0h20l-3 7h-6l-7 21h-7l7-21h-7z"
+          />
+        </svg>
+        thinkingthings.io
+      </a>
+      <nav id="links" aria-label="Main">
+        {nav.map(([href, label]) => (
+          <a
+            href={href}
+            data-astro-prefetch
+            aria-current={
+              (href === "/" ? path === "/" : path.startsWith(href))
+                ? "page"
+                : undefined
+            }
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
+      <button id="theme" hidden aria-label="Dark theme" aria-pressed="false">
+        <svg
+          width="21"
+          height="21"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <g class="sun">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4" />
+          </g>
+          <path class="moon" d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z" />
+        </svg>
+      </button>
+      <button
+        id="menu"
+        hidden
+        aria-controls="links"
+        aria-expanded="false"
+        aria-label="Menu"
+      >
+        ☰
+      </button>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="wrap">
+      <span>
+        © {new Date().getFullYear()} {author}
+      </span>
+      <a href="/rss.xml">RSS ↗</a>
+      <a href="#">Back to top ↑</a>
+    </footer>
+    <script>
+      const root = document.documentElement;
+      const theme = document.querySelector<HTMLButtonElement>("#theme")!;
+      const media = matchMedia("(prefers-color-scheme: dark)");
+      function sync() {
+        const dark =
+          (root.dataset.theme ?? (media.matches ? "dark" : "light")) === "dark";
+        theme.setAttribute("aria-pressed", String(dark));
+        window.dispatchEvent(new Event("palette"));
+      }
+      theme.hidden = false;
+      sync();
+      media.onchange = sync;
+      theme.onclick = () => {
+        root.dataset.theme =
+          theme.getAttribute("aria-pressed") === "true" ? "light" : "dark";
+        sync();
+        try {
+          localStorage.setItem("theme", root.dataset.theme);
+        } catch {}
+      };
+      const menu = document.querySelector<HTMLButtonElement>("#menu")!;
+      menu.hidden = false;
+      function expand(open: boolean) {
+        menu.setAttribute("aria-expanded", String(open));
+        const links = document.querySelector("#links")!;
+        links.classList.toggle("open", open);
+        if (open) links.querySelector("a")?.focus();
+      }
+      menu.onclick = () =>
+        expand(menu.getAttribute("aria-expanded") !== "true");
+      document.addEventListener("keydown", (e) => {
+        if (
+          e.key === "Escape" &&
+          menu.getAttribute("aria-expanded") === "true"
+        ) {
+          expand(false);
+          menu.focus();
+        }
+      });
+    </script>
+  </body>
 </html>
-
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
