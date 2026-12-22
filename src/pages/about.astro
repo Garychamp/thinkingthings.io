@@ -1,35 +1,41 @@
 ---
+import { launchMode } from "../launch.mjs";
+import UnderConstruction from "../components/UnderConstruction.astro";
 import Layout from "../layouts/Layout.astro";
 import { author } from "../data";
 ---
 
-<Layout
-  title={"About " + author}
-  description="Meet Gary Hoare and explore the ideas behind thinkingthings.io, a personal portfolio and technology blog."
-  schema={{
-    "@type": "ProfilePage",
-    mainEntity: { "@id": new URL("/about/#author", Astro.site) },
-  }}
->
-  <div class="wrap page">
-    <h1>
-      About<span>.</span>
-    </h1>
-    <div class="prose">
-      <p>
-        I’m {author}, the person behind thinkingthings.io. This is where I try
-        out ideas for the web and write about how they work.
-      </p>
-      <p>
-        One question behind this site is how to make a page feel alive without
-        slowing it down. The homepage is my test case. You can tilt the processor
-        with a finger or mouse, pause the signals, or turn off motion through your
-        device settings.
-      </p>
-      <p>
-        Take a look at my <a href="/projects/">projects</a> or follow my{" "}
-        <a href="/rss.xml">writing via RSS</a>.
-      </p>
+{launchMode ? (
+  <UnderConstruction section="About" />
+) : (
+  <Layout
+    title={"About " + author}
+    description="Meet Gary Hoare and explore the ideas behind thinkingthings.io, a personal portfolio and technology blog."
+    schema={{
+      "@type": "ProfilePage",
+      mainEntity: { "@id": new URL("/about/#author", Astro.site) },
+    }}
+  >
+    <div class="wrap page">
+      <h1>
+        About<span>.</span>
+      </h1>
+      <div class="prose">
+        <p>
+          I’m {author}, the person behind thinkingthings.io. This is where I try
+          out ideas for the web and write about how they work.
+        </p>
+        <p>
+          One question behind this site is how to make a page feel alive without
+          slowing it down. The homepage is my test case. You can tilt the
+          processor with a finger or mouse, pause the signals, or turn off
+          motion through your device settings.
+        </p>
+        <p>
+          Take a look at my <a href="/projects/">projects</a> or follow my{" "}
+          <a href="/rss.xml">writing via RSS</a>.
+        </p>
+      </div>
     </div>
-  </div>
-</Layout>
+  </Layout>
+)}

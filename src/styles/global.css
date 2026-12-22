@@ -56,10 +56,13 @@ a {
   color: inherit;
   text-decoration: none;
 }
-a:hover,
-.prose a,
-.sectionhead a,
+a:not(.primary):hover,
 nav [aria-current] {
+  text-decoration: underline 2px var(--accent);
+  text-underline-offset: 0.35em;
+}
+.prose a,
+.sectionhead a {
   color: var(--accent);
 }
 h1 span,
@@ -269,6 +272,7 @@ h1 {
   gap: 15px;
 }
 .rail > div {
+  margin-left: auto;
   gap: 0;
 }
 #pause {
@@ -280,7 +284,7 @@ h1 {
 #pause:not(.paused) .play-icon {
   display: none;
 }
-.rail span {
+.rail a span {
   font: 24px var(--font);
 }
 footer,

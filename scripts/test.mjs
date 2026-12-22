@@ -1,3 +1,5 @@
+import { launchMode } from "../src/launch.mjs";
+import { readFileSync, existsSync } from "node:fs";
 import { chromium } from "playwright-core";
 import { AxeBuilder } from "@axe-core/playwright";
 import { preview } from "astro";
@@ -16,10 +18,29 @@ try {
       "/about/",
       "/projects/",
       "/blog/",
-      "/blog/before-first-paint/",
-      "/blog/one-source/",
+      ...(launchMode ? [] : ["/blog/before-first-paint/", "/blog/one-source/"]),
       "/404",
     ];
+    if (launchMode) {
+      assert.doesNotMatch(
+        readFileSync("dist/index.html", "utf8"),
+        /Selected projects|Latest writing|Scroll to explore|View Projects|Read blog/i,
+      );
+      assert.doesNotMatch(readFileSync("dist/rss.xml", "utf8"), /<item>/);
+      assert.doesNotMatch(
+        readFileSync("dist/sitemap-0.xml", "utf8"),
+        /\/(blog|projects|about)\//,
+      );
+      for (const slug of ["before-first-paint", "one-source"]) {
+        assert(!existsSync("dist/blog/" + slug));
+        assert(!existsSync("dist/share/" + slug + ".png"));
+      }
+      for (const section of ["projects", "about", "blog"]) {
+        const html = readFileSync("dist/" + section + "/index.html", "utf8");
+        assert.match(html, /Under construction/);
+        assert.match(html, /content="noindex"/);
+      }
+    }
     const links = new Set(["/robots.txt", "/sitemap-index.xml", "/rss.xml"]);
     for (const path of paths) {
       await page.goto(base + path);

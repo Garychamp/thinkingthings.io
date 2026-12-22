@@ -1,4 +1,5 @@
 ---
+import { launchMode } from "../launch.mjs";
 import Layout from "../layouts/Layout.astro";
 import Projects from "../components/Projects.astro";
 import Posts from "../components/Posts.astro";
@@ -8,33 +9,57 @@ import { author, posts } from "../data";
 
 <Layout
   title={author + " | Technology projects and writing"}
-  description="Explore Gary Hoare’s interactive web experiments, personal projects and technical notes on performance and design."
+  description={
+    launchMode
+      ? "Gary Hoare’s personal technology site. Explore an interactive processor and find Gary on GitHub."
+      : "Explore Gary Hoare’s interactive web experiments, personal projects and technical notes on performance and design."
+  }
 >
   <section class="hero wrap" aria-label="Introduction">
     <div class="intro">
       <h1 aria-label="thinkingthings.io">
         thinking
         <br />
-        <span class="domain-line">things<span>.</span>io</span>
+        <span class="domain-line">
+          things<span>.</span>io
+        </span>
       </h1>
-      <div class="actions">
-        <a class="primary" href="/projects/">View Projects</a>
-        <a href="/blog/">
-          Read blog <span>→</span>
-        </a>
-      </div>
+      {launchMode ? (
+        <div class="actions">
+          <a class="primary" href="https://github.com/Garychamp">
+            View GitHub profile ↗
+          </a>
+        </div>
+      ) : (
+        <div class="actions">
+          <a class="primary" href="/projects/">
+            View Projects
+          </a>
+          <a href="/blog/">
+            Read blog <span>→</span>
+          </a>
+        </div>
+      )}
     </div>
     <div class="art" id="network">
       <Processor />
     </div>
     <div class="rail">
-      <a href="#work">
-        <span>↓</span> Scroll to explore
-      </a>
+      {!launchMode && (
+        <a href="#work">
+          <span>↓</span> Scroll to explore
+        </a>
+      )}
       <div>
         Processor{" "}
         <button hidden id="pause" aria-label="Pause animation">
-          <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 12 12"
+            fill="currentColor"
+            aria-hidden="true"
+          >
             <path class="pause-icon" d="M2 1h3v10H2zM7 1h3v10H7z" />
             <path class="play-icon" d="M2 1v10l9-5z" />
           </svg>
@@ -42,22 +67,24 @@ import { author, posts } from "../data";
       </div>
     </div>
   </section>
-  <div class="wrap">
-    <section class="block" id="work">
-      <div class="sectionhead">
-        <h2>Selected projects</h2>
-        <a href="/projects/">All projects ↗</a>
-      </div>
-      <Projects limit={3} showArrows={false} />
-    </section>
-    <section class="block">
-      <div class="sectionhead">
-        <h2>Latest writing</h2>
-        <a href="/blog/">All posts ↗</a>
-      </div>
-      <Posts entries={(await posts()).slice(0, 3)} />
-    </section>
-  </div>
+  {!launchMode && (
+    <div class="wrap">
+      <section class="block" id="work">
+        <div class="sectionhead">
+          <h2>Selected projects</h2>
+          <a href="/projects/">All projects ↗</a>
+        </div>
+        <Projects limit={3} showArrows={false} />
+      </section>
+      <section class="block">
+        <div class="sectionhead">
+          <h2>Latest writing</h2>
+          <a href="/blog/">All posts ↗</a>
+        </div>
+        <Posts entries={(await posts()).slice(0, 3)} />
+      </section>
+    </div>
+  )}
   <script>
     import "../network";
   </script>

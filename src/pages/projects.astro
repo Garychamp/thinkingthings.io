@@ -1,4 +1,6 @@
 ---
+import { launchMode } from "../launch.mjs";
+import UnderConstruction from "../components/UnderConstruction.astro";
 import Layout from "../layouts/Layout.astro";
 import Projects from "../components/Projects.astro";
 import { projects } from "../data";
@@ -10,19 +12,23 @@ const items = (await projects()).map(({ data }, i) => ({
 }));
 ---
 
-<Layout
-  title="Projects"
-  description="Explore the interactive graphics, themes and publishing tools behind thinkingthings.io."
-  schema={{
-    "@type": "CollectionPage",
-    mainEntity: { "@type": "ItemList", itemListElement: items },
-  }}
->
-  <div class="wrap page">
-    <h1>
-      Projects<span>.</span>
-    </h1>
-    <p class="lead">Experiments and tools I’ve built for this site.</p>
-    <Projects />
-  </div>
-</Layout>
+{launchMode ? (
+  <UnderConstruction section="Projects" />
+) : (
+  <Layout
+    title="Projects"
+    description="Explore the interactive graphics, themes and publishing tools behind thinkingthings.io."
+    schema={{
+      "@type": "CollectionPage",
+      mainEntity: { "@type": "ItemList", itemListElement: items },
+    }}
+  >
+    <div class="wrap page">
+      <h1>
+        Projects<span>.</span>
+      </h1>
+      <p class="lead">Experiments and tools I’ve built for this site.</p>
+      <Projects />
+    </div>
+  </Layout>
+)}

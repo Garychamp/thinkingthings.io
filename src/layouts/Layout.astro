@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import { launchMode } from "../launch.mjs";
 import Logo from "../assets/thinkingthings logo.svg";
 import { author } from "../data";
 interface Props {
@@ -31,9 +32,9 @@ const nav = [
 ];
 const person = {
   "@type": "Person",
-  "@id": new URL("/about/#author", Astro.site),
+  "@id": new URL(launchMode ? "/#author" : "/about/#author", Astro.site),
   name: author,
-  url: new URL("/about/", Astro.site),
+  url: new URL(launchMode ? "/" : "/about/", Astro.site),
 };
 const graph = [
   person,
@@ -65,12 +66,12 @@ const graph = [
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={url} />
     <link rel="icon" href="/favicon.svg" />
-    <link
+    {!launchMode && <link
       rel="alternate"
       type="application/rss+xml"
       href="/rss.xml"
       title="thinkingthings.io"
-    />
+    />}
     <meta property="og:type" content={published ? "article" : "website"} />
     <meta property="og:title" content={full} />
     <meta property="og:description" content={description} />

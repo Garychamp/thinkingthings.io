@@ -1,11 +1,12 @@
+import { launchMode } from "./launch.mjs";
 import { getCollection, type CollectionEntry } from "astro:content";
 export const author = "Gary Hoare";
 export const posts = async () =>
-  (await getCollection("blog", ({ data }) => !data.draft)).sort(
+  (await getCollection("blog", ({ data }) => !launchMode && !data.draft)).sort(
     (a, b) => +b.data.date - +a.data.date,
   );
 export const projects = async () =>
-  (await getCollection("projects", ({ data }) => !data.draft)).sort(
+  (await getCollection("projects", ({ data }) => !launchMode && !data.draft)).sort(
     (a, b) => a.data.order - b.data.order,
   );
 export const date = (d: Date) =>

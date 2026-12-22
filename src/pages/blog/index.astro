@@ -1,19 +1,25 @@
 ---
+import { launchMode } from "../../launch.mjs";
+import UnderConstruction from "../../components/UnderConstruction.astro";
 import Layout from "../../layouts/Layout.astro";
 import Posts from "../../components/Posts.astro";
 import { posts } from "../../data";
 ---
 
-<Layout
-  title="Blog"
-  description="Technical notes by Gary Hoare on web development, design, performance and accessibility."
-  schema={{ "@type": "Blog", name: "thinkingthings.io blog", url: Astro.url }}
->
-  <div class="wrap page">
-    <h1>
-      Blog<span>.</span>
-    </h1>
-    <p class="lead">Notes from building for the web.</p>
-    <Posts entries={await posts()} />
-  </div>
-</Layout>
+{launchMode ? (
+  <UnderConstruction section="Blog" />
+) : (
+  <Layout
+    title="Blog"
+    description="Technical notes by Gary Hoare on web development, design, performance and accessibility."
+    schema={{ "@type": "Blog", name: "thinkingthings.io blog", url: Astro.url }}
+  >
+    <div class="wrap page">
+      <h1>
+        Blog<span>.</span>
+      </h1>
+      <p class="lead">Notes from building for the web.</p>
+      <Posts entries={await posts()} />
+    </div>
+  </Layout>
+)}
