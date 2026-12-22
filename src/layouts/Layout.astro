@@ -65,7 +65,9 @@ const graph = [
     <meta name="author" content={author} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={url} />
-    <link rel="icon" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="/favicon.png?v=2" sizes="192x192" />
     {!launchMode && <link
       rel="alternate"
       type="application/rss+xml"
