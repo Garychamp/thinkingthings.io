@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import Projects from "../components/Projects.astro";
 import Posts from "../components/Posts.astro";
+import Processor from "../components/Processor.astro";
 import { author, posts } from "../data";
 ---
 
@@ -14,40 +15,29 @@ import { author, posts } from "../data";
       <h1 aria-label="thinkingthings.io">
         thinking
         <br />
-        things<span>.</span>io
+        <span class="domain-line">things<span>.</span>io</span>
       </h1>
       <div class="actions">
-        <a class="primary" href="/projects/">
-          View projects <span></span>
-        </a>
+        <a class="primary" href="/projects/">View Projects</a>
         <a href="/blog/">
           Read blog <span>→</span>
         </a>
       </div>
     </div>
     <div class="art" id="network">
-      <svg class="fallback" viewBox="-200 -200 400 400" aria-hidden="true">
-        {Array.from({ length: 48 }, (_, i) => (
-          <ellipse
-            rx="176"
-            ry="76"
-            fill="none"
-            stroke={i < 24 ? "var(--accent)" : "#be00ee"}
-            opacity=".55"
-            transform={"rotate(" + i * 3.75 + ")"}
-          />
-        ))}
-      </svg>
-      <canvas aria-hidden="true"></canvas>
+      <Processor />
     </div>
     <div class="rail">
       <a href="#work">
         <span>↓</span> Scroll to explore
       </a>
       <div>
-        Fig. 01 &nbsp; / &nbsp; Particle knot{" "}
+        Processor{" "}
         <button hidden id="pause" aria-label="Pause animation">
-          Ⅱ
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+            <path class="pause-icon" d="M2 1h3v10H2zM7 1h3v10H7z" />
+            <path class="play-icon" d="M2 1v10l9-5z" />
+          </svg>
         </button>
       </div>
     </div>
@@ -58,7 +48,7 @@ import { author, posts } from "../data";
         <h2>Selected projects</h2>
         <a href="/projects/">All projects ↗</a>
       </div>
-      <Projects limit={3} />
+      <Projects limit={3} showArrows={false} />
     </section>
     <section class="block">
       <div class="sectionhead">

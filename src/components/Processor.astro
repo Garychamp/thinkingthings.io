@@ -1,0 +1,177 @@
+---
+import Logo from "../assets/thinkingthings logo.svg";
+const sides = [0, 90, 180, 270];
+const pins = Array.from({ length: 19 }, (_, i) => (i - 9) * 10);
+---
+
+<svg
+  viewBox="-360 -360 720 720"
+  aria-hidden="true"
+  fill="none"
+  stroke-linejoin="round"
+  stroke-linecap="round"
+>
+  <defs>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle r="1.2" cx="11" cy="11" fill="var(--ink)" opacity=".32" />
+    </pattern>
+    <radialGradient id="fade">
+      <stop offset=".45" stop-color="white" />
+      <stop offset="1" stop-color="white" stop-opacity="0" />
+    </radialGradient>
+    <mask id="edge">
+      <circle r="356" fill="url(#fade)" />
+    </mask>
+    <linearGradient id="rim" x2="100%" y2="100%">
+      <stop stop-color="var(--accent)" />
+      <stop offset=".48" stop-color="var(--blue)" />
+      <stop offset="1" stop-color="#be00ee" />
+    </linearGradient>
+    <linearGradient id="die" x2="100%" y2="100%">
+      <stop stop-color="var(--accent)" stop-opacity=".19" />
+      <stop offset=".52" stop-color="var(--bg)" />
+      <stop offset="1" stop-color="#be00ee" stop-opacity=".25" />
+    </linearGradient>
+    <g id="pins">
+      {pins.map((x) => (
+        <rect
+          x={x - 2.6}
+          y="-128"
+          width="5.2"
+          height="24"
+          rx="1"
+          fill="currentColor"
+        />
+      ))}
+    </g>
+  </defs>
+  <g mask="url(#edge)">
+    <g transform="translate(0 26) scale(1 .78) rotate(45)">
+      <rect x="-450" y="-450" width="900" height="900" fill="url(#grid)" />
+      {sides.map((angle, side) => (
+        <g
+          transform={"rotate(" + angle + ")"}
+          color={side === 0 || side === 3 ? "var(--accent)" : "#be00ee"}
+        >
+          {pins.map((x, i) => {
+            const bend = 148 + (9 - Math.abs(i - 9)) * 7;
+            const shift = x * 0.82;
+            const end =
+              bend + Math.abs(shift) + 32 + ((i * 37 + side * 23) % 105);
+            const d =
+              "M" +
+              x +
+              " -110 V-" +
+              bend +
+              " l" +
+              shift +
+              " -" +
+              Math.abs(shift) +
+              " V-" +
+              end;
+            return (
+              <g stroke="currentColor">
+                <path
+                  d={d}
+                  stroke-width={i % 4 === 0 ? 2.3 : 1.35}
+                  opacity={i % 3 === 0 ? 0.85 : 0.5}
+                />
+                <circle
+                  cx={x + shift}
+                  cy={-end}
+                  r={i % 3 === 0 ? 5 : 3.4}
+                  stroke-width="1.8"
+                  fill="var(--bg)"
+                />
+                {i % 3 === 0 && (
+                  <circle
+                    cx={x + shift}
+                    cy={-end}
+                    r="1.6"
+                    fill="currentColor"
+                  />
+                )}
+                {i % 2 === 0 && (
+                  <path
+                    class="pulse"
+                    d={d}
+                    pathLength="100"
+                    stroke-width="3.6"
+                    stroke-dasharray="7 113"
+                    stroke-dashoffset={(i * 37 + side * 17) % 120}
+                  />
+                )}
+              </g>
+            );
+          })}
+          <use href="#pins" />
+        </g>
+      ))}
+    </g>
+  </g>
+  {[26, 16, 6, -4, -14, -24].map((y, i) => (
+    <g transform={"translate(0 " + y + ") scale(1 .78) rotate(45)"}>
+      <rect
+        x="-112"
+        y="-112"
+        width="224"
+        height="224"
+        rx="10"
+        stroke="url(#rim)"
+        stroke-width={i === 5 ? 3 : 1.5}
+        fill="var(--bg)"
+      />
+      <rect
+        x="-111"
+        y="-111"
+        width="222"
+        height="222"
+        rx="9"
+        fill="url(#die)"
+      />
+    </g>
+  ))}
+  <g transform="translate(0 -24) scale(1 .78) rotate(45)">
+    <rect
+      x="-95"
+      y="-95"
+      width="190"
+      height="190"
+      rx="7"
+      stroke="url(#rim)"
+      stroke-width="1.5"
+    />
+    <rect
+      x="-83"
+      y="-83"
+      width="166"
+      height="166"
+      rx="6"
+      stroke="url(#rim)"
+      stroke-dasharray="2 5"
+    />
+    {sides.map((a) => (
+      <circle
+        transform={"rotate(" + a + ")"}
+        cx="102"
+        cy="102"
+        r="3"
+        fill="var(--ink)"
+      />
+    ))}
+  </g>
+  <Logo x="-52" y="-66" width="104" height="96" class="chip-logo" />
+</svg>
+<style>
+  .chip-logo :global(g) {
+    stroke: var(--ink);
+  }
+  svg {
+    transition: transform 0.28s ease-out;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    svg {
+      transition: none;
+    }
+  }
+</style>

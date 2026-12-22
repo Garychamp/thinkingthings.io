@@ -1,7 +1,7 @@
 ---
-title: Particle knot
-description: A trefoil drawn from thousands of connected points. Move across the canvas to turn the mesh.
-tags: [Canvas, TypeScript]
+title: Interactive processor
+description: Follow pulses along a circuit board and tilt the processor with a finger or mouse.
+tags: [SVG, TypeScript]
 order: 1
 link: /#network
 ---

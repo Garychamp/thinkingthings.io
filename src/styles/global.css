@@ -1,7 +1,7 @@
 :root {
   --green: #31f500;
   --white: #fbfef9;
-  --blue: #0c6291;
+  --blue: #00A6FF;
   --black: #000004;
   --purple: #be00ee;
   --font: Arial, Helvetica, sans-serif;
@@ -10,7 +10,7 @@
   --bg: var(--white);
   --ink: var(--black);
   --accent: var(--blue);
-  --on: var(--white);
+  --on: var(--black);
   --muted: color-mix(in srgb, var(--ink) 70%, var(--bg));
   --line: color-mix(in srgb, var(--ink) 17%, var(--bg));
 }
@@ -59,13 +59,15 @@ a {
 a:hover,
 .prose a,
 .sectionhead a,
-nav [aria-current],
+nav [aria-current] {
+  color: var(--accent);
+}
 h1 span,
 .rail a span {
   color: var(--accent);
 }
 :focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--ink);
   outline-offset: 4px;
 }
 .skip {
@@ -97,10 +99,13 @@ header {
   position: relative;
   z-index: 2;
 }
+.brand,
+.hero h1 {
+  font-weight: 700;
+}
 .brand {
   font-size: 21px;
-  font-weight: 700;
-  letter-spacing: -1px;
+  letter-spacing: normal;
   gap: 11px;
   margin-right: auto;
 }
@@ -193,10 +198,14 @@ h1 {
   font-size: clamp(48px, 7vw, 106px);
 }
 .hero h1 {
-  font-size: min(10.3vw, 173px);
-  letter-spacing: -0.074em;
-  line-height: 0.92;
+  font-size: min(10vw, 168px);
+  letter-spacing: -0.055em;
+  line-height: 1.04;
   margin: 0.22em 0 0.24em -0.05em;
+}
+.hero .domain-line {
+  color: inherit;
+  letter-spacing: -0.055em;
 }
 .intro p,
 .lead {
@@ -258,6 +267,18 @@ h1 {
 }
 .rail > * {
   gap: 15px;
+}
+.rail > div {
+  gap: 0;
+}
+#pause {
+  border: 0;
+  line-height: 0;
+  margin-inline: -11px -8px;
+}
+#pause.paused .pause-icon,
+#pause:not(.paused) .play-icon {
+  display: none;
 }
 .rail span {
   font: 24px var(--font);
@@ -417,7 +438,7 @@ h2 {
     letter-spacing: 0.03em;
   }
   .brand {
-    font-size: 16px;
+    font-size: 15px;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
